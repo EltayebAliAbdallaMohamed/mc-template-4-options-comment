@@ -61,7 +61,8 @@
     <div id="fileSelector" class="file-selector">
       <label for="jsonFileSelect"><strong>Click to select:</strong></label>
       <select id="jsonFileSelect" aria-label="Select a JSON lesson file">
-        <option value="">-- Choose activity --</option>        
+        <option value="data.json">RW4 Unit 1 - Vocabulary Gap-Fill</option>
+        <option value="">-- Choose activity --</option>
         <option value="q3ese_rw4_unit1_vocab.json">Q3ese-RW4-Unit 1</option>
         <option value="q3ese_rw4_unit2_vocab.json">Q3ese-RW4-Unit 2</option>
         <option value="q3ese_rw4_unit3_vocab.json">Q3ese-RW4-Unit 3</option>
@@ -125,6 +126,15 @@
         <details id="arabicDetails"><summary>Arabic Translation</summary><p id="arabic"></p></details>
         <details id="answerDetails"><summary>Answer</summary><div id="answer"></div></details>
         <details id="definition"><summary>Definition</summary><p id="def"></p></details>
+        <details id="questionFeedback">
+          <summary>Feedback on current question</summary>
+          <div class="feedback-content">
+            <label for="feedbackInput">Your feedback</label>
+            <textarea id="feedbackInput" rows="4" placeholder="Suggest how this question could be improved."></textarea>
+            <button type="button" id="saveFeedback">Save feedback</button>
+            <p id="feedbackStatus" role="status" aria-live="polite"></p>
+          </div>
+        </details>
         <details id="illustrations" style="display:none;"><summary>Illustration</summary><img id="image" alt="Related illustration" style="display:none;"></details>
         <div id="questionBasedOnAudio"></div>
         <p id="refer_to_container"><strong>Refer to:</strong> <span id="refer_to"></span></p>

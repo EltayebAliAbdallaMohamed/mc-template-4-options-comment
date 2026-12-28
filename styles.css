@@ -77,8 +77,8 @@ main{
   border-radius:6px;
   font-size:1rem;
 }
-input,select,button{font-size:.9rem}
-input[type=text],input[type=number],select{
+input,select,button,textarea{font-size:.9rem}
+input[type=text],input[type=number],select,textarea{
   width:100%;padding:7px;border:2px solid var(--primary);border-radius:6px;
 }
 button{
@@ -92,7 +92,8 @@ button{
 }
 button:focus-visible,
 input:focus-visible,
-select:focus-visible{
+select:focus-visible,
+textarea:focus-visible{
   outline:3px solid #ffbf47;
   outline-offset:2px;
 }
@@ -183,6 +184,10 @@ summary{
   background:#f7f9fb;
 }
 #english,#arabic,#scrambledText,#def,#answer{padding:.5rem}
+.feedback-content{display:flex;flex-direction:column;gap:.4rem;padding:.5rem}
+.feedback-content textarea{resize:vertical;font:inherit}
+.feedback-content button{align-self:flex-start}
+#feedbackStatus{font-size:.85rem}
 #arabic{direction:rtl;text-align:right;background:#fff8e1}
 #english{background:#f0f8ff}
 #image{width:100%;max-width:100%}

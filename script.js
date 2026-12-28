@@ -1,6 +1,8 @@
 const utterance = new SpeechSynthesisUtterance();
 let currentAudioIndex = 0;
 let Sentences = [];
+let currentLessonFile = "";
+const feedbackDrafts = new Map();
 let usePlayListMode = false;
 let navIndices = [];
 let navPos = 0;
@@ -44,6 +46,8 @@ const toggleQrButton = document.getElementById("toggleQrButton");
 const qrPanel = document.getElementById("qrPanel");
 const qrCodeContainer = document.getElementById("qrCode");
 const qrStatus = document.getElementById("qrStatus");
+const feedbackInput = document.getElementById("feedbackInput");
+const feedbackStatus = document.getElementById("feedbackStatus");
 let qrCodeCreated = false;
 
 // Lesson-level metadata is optional so existing lesson files remain compatible.
@@ -204,6 +208,8 @@ async function loadData(fileName) {
     }
     displayLessonDetails(data.lessonDetails);
     Sentences = data.sentences;
+    currentLessonFile = fileName;
+    jsonFileSelect.value = fileName;
     currentAudioIndex = 0;
     navPos = 0;
     if (!Array.isArray(Sentences)) {
@@ -461,6 +467,11 @@ function displayData() {
 
   currentAudioIndex = navIndices[navPos];
   const s = Sentences[currentAudioIndex];
+  const feedbackKey = getFeedbackKey();
+  feedbackInput.value = feedbackDrafts.has(feedbackKey)
+    ? feedbackDrafts.get(feedbackKey)
+    : loadSavedFeedback(feedbackKey);
+  feedbackStatus.textContent = "";
 
   q.textContent =
     (navPos + 1) + "/" + navIndices.length +
@@ -510,6 +521,38 @@ function displayData() {
     image.style.display = "none";
     illustrationDetails.style.display = "none";
   }
+
+  function getFeedbackKey() {
+    return `question-feedback:${currentLessonFile}:${currentAudioIndex}`;
+  }
+
+  function loadSavedFeedback(key) {
+    try {
+      return localStorage.getItem(key) || "";
+    } catch (error) {
+      console.error("Could not load saved question feedback:", error);
+      feedbackStatus.textContent = "Saved feedback could not be loaded from this browser.";
+      return "";
+    }
+  }
+
+  feedbackInput.addEventListener("input", function () {
+    feedbackDrafts.set(getFeedbackKey(), feedbackInput.value);
+  });
+
+  document.getElementById("saveFeedback").addEventListener("click", function () {
+    const key = getFeedbackKey();
+    const feedback = feedbackInput.value;
+    feedbackDrafts.set(key, feedback);
+
+    try {
+      localStorage.setItem(key, feedback);
+      feedbackStatus.textContent = "Feedback saved on this device for this question.";
+    } catch (error) {
+      console.error("Could not save question feedback:", error);
+      feedbackStatus.textContent = "Feedback could not be saved in this browser.";
+    }
+  });
 
   updateButtonState();
 }
@@ -620,4 +663,4 @@ document.addEventListener("touchend", function (e) {
   if (touchEndX > touchStartX + 50) prevSentence();
 });
 
-loadData("q3ese_rw4_unit1_vocab.json");
+loadData("data.json");
