@@ -489,7 +489,9 @@ function displayData() {
   keyWords.innerHTML = s.keyWord || "";
   speaker.innerHTML = s.speaker || "";
   def.innerHTML = s.definition || "";
-  english.innerHTML = s.english || "";
+  const lines = (s.english || "").split(/<br\s*\/?>|\r?\n/i).map(line => line.trim()).filter(Boolean);
+english.innerHTML = lines.length ? `<strong>${lines[0]}</strong><br><br>` + lines.slice(1).map(opt => `• ${opt}`).join("<br>") : "";  arabic.innerHTML = s.arabic || "";
+
   arabic.innerHTML = s.arabic || "";
   audio.src = s.audio || "";
   audio.load();
